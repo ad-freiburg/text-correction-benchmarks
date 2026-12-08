@@ -1,6 +1,7 @@
 import argparse
 import sys
-from typing import Any, Iterable, Optional
+from collections.abc import Iterable
+from typing import Any
 
 from text_utils import text, unicode
 
@@ -37,7 +38,7 @@ class Baselines:
 
 
 class Baseline:
-    def __init__(self, seed: Optional[int] = None):
+    def __init__(self, seed: int | None = None):
         self.seed = seed
 
     def run(self, sequences: Iterable[str], **kwargs: Any) -> Iterable[str]:
@@ -144,7 +145,7 @@ def parse_args() -> argparse.Namespace:
 
 def prepare(
     sequences: Iterable[str],
-    normalization: Optional[str] = None
+    normalization: str | None = None
 ) -> Iterable[str]:
     for s in sequences:
         s = text.clean(s)

@@ -1,11 +1,11 @@
 import os
-from typing import Iterable, Any
+from collections.abc import Iterable
+from typing import Any
 
 from text_correction_benchmarks.baselines import Baseline
 from text_utils import text
 
-import openai
-from openai.error import OpenAIError, RateLimitError
+from openai import OpenAI, OpenAIError, RateLimitError
 
 
 class ChatGPT(Baseline):
@@ -31,13 +31,14 @@ class ChatGPT(Baseline):
                 "and no additional information. If there are no errors, you respond with the original text."
         else:
             raise ValueError(f"unsupported task {task} for ChatGPT baseline")
+        self.client = OpenAI()
 
     def run(self, sequences: Iterable[str], **kwargs: Any) -> Iterable[str]:
         for sequence in sequences:
             num_tries = 0
             while num_tries < 3:
                 try:
-                    result = openai.ChatCompletion.create(
+                    result = self.client.chat.completions.create(
                         model="gpt-3.5-turbo",
                         messages=[
                             {"role": "system", "content": self.system_prompt},
@@ -50,7 +51,7 @@ class ChatGPT(Baseline):
                     num_tries += 1
                     continue
 
-                yield text.clean(result["choices"][0]["message"]["content"])
+                yield text.clean(result.choices[0].message.content or "")
                 break
 
     @property
