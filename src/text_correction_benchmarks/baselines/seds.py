@@ -1,4 +1,5 @@
-from typing import Iterable, Any
+from collections.abc import Iterable
+from typing import Any
 
 from text_utils import dictionary as dct
 from text_correction_benchmarks.baselines import Baseline

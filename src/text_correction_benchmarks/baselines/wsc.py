@@ -1,4 +1,5 @@
-from typing import Iterable, Any, Optional
+from collections.abc import Iterable
+from typing import Any
 
 from text_correction_benchmarks.baselines import Baseline
 
@@ -17,7 +18,7 @@ class Dummy(Baseline):
 
 
 class Wordsegment(Baseline):
-    def __init__(self, seed: Optional[int] = None):
+    def __init__(self, seed: int | None = None):
         super().__init__(seed)
         from wordsegment import load
         load()

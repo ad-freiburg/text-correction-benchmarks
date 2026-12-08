@@ -1,6 +1,5 @@
 import argparse
 import os
-from typing import List, Tuple, Optional
 
 from text_utils import metrics as M
 from text_utils.io import load_text_file
@@ -66,10 +65,10 @@ def evaluate(
     corrupted_file: str,
     groundtruth_file: str,
     predicted_file: str,
-    metrics: List[str],
-    lowercase_file: Optional[str],
+    metrics: list[str],
+    lowercase_file: str | None,
     disallow_subset: bool
-) -> List[Tuple[str, str, float]]:
+) -> list[tuple[str, str, float]]:
     groundtruths = load_text_file(groundtruth_file)
     corrupted = load_text_file(corrupted_file)
     assert len(groundtruths) == len(corrupted), \
@@ -172,7 +171,7 @@ def evaluate(
     return outputs
 
 
-def parse_benchmark(benchmark: str) -> Optional[Tuple[str, str, str]]:
+def parse_benchmark(benchmark: str) -> tuple[str, str, str] | None:
     if not os.path.exists(benchmark) or os.path.isfile(benchmark):
         return None
     split = os.path.abspath(benchmark).rstrip("/").split("/")
@@ -216,7 +215,7 @@ _TASK_TO_NAME = {
 }
 
 
-def metrics_from_task(task: str) -> List[str]:
+def metrics_from_task(task: str) -> list[str]:
     if task == "seds":
         return ["bin_f1", "seq_acc"]
     elif task == "sedw":
@@ -229,7 +228,7 @@ def metrics_from_task(task: str) -> List[str]:
         raise RuntimeError(f"unknown task {task}")
 
 
-def list_dir(path: str) -> List[str]:
+def list_dir(path: str) -> list[str]:
     return [
         os.path.join(path, file)
         for file in os.listdir(path)
